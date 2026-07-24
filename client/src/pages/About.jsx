@@ -54,7 +54,7 @@ export default function About() {
           <h3>Experience</h3>
           <div className="timeline">
             <div className="timeline-item">
-              <span className="mono accent">2023 – Present</span>
+              <span className="mono accent">2023</span>
               <strong>Graphic Designer — Media Team</strong>
               <span className="muted">The Cafeteria Club, Beaconhouse International College</span>
             </div>
