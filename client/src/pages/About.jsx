@@ -66,8 +66,8 @@ export default function About() {
           <div className="photo-fallback about-fallback" style={{ display: "none" }}>WA</div>
           <div className="contact-box">
             <h3>Get in touch</h3>
-            <a href="mailto:wiqar0001@gmail.com">wiqar0001@gmail.com</a>
-            <a href="https://github.com/wikiahmd" target="_blank" rel="noreferrer">github.com/wikiahmd</a>
+            <a href="mailto:wiqar0001@gmail.com">Gmail</a>
+            <a href="https://github.com/wikiahmd" target="_blank" rel="noreferrer">Github</a>
             <a href="https://www.linkedin.com/in/wiqar-ahmed-62ba0526b/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </aside>
