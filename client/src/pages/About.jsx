@@ -45,17 +45,16 @@ export default function About() {
               <span className="muted">The City School, Peshawar Campus</span>
             </div>
             <div className="timeline-item">
-                <span className="mono accent">2012 – 2021</span>
-                <strong>O Levels</strong>
-                <span className="muted">The City School, Swat Campus</span>
-              </div>
+              <span className="mono accent">2012 – 2021</span>
+              <strong>O Levels</strong>
+              <span className="muted">The City School, Swat Campus</span>
             </div>
           </div>
 
           <h3>Experience</h3>
           <div className="timeline">
             <div className="timeline-item">
-              <span className="mono accent">2023</span>
+              <span className="mono accent">2023 – Present</span>
               <strong>Graphic Designer — Media Team</strong>
               <span className="muted">The Cafeteria Club, Beaconhouse International College</span>
             </div>
