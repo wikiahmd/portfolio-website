@@ -44,12 +44,11 @@ export default function About() {
               <strong>A Levels</strong>
               <span className="muted">The City School, Peshawar Campus</span>
             </div>
-          </div>
-
-          <div className="timeline-item">
-              <span className="mono accent">2012 – 2021</span>
-              <strong>O Levels</strong>
-              <span className="muted">The City School, Swat Campus</span>
+            <div className="timeline-item">
+                <span className="mono accent">2012 – 2021</span>
+                <strong>O Levels</strong>
+                <span className="muted">The City School, Swat Campus</span>
+              </div>
             </div>
           </div>
 
