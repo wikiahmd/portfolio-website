@@ -1,4 +1,5 @@
 import useProfilePhoto from "../useProfilePhoto.js";
+import { usePageMeta } from "../hooks.js";
 
 const skills = [
   "HTML, CSS & JavaScript", "React", "Node.js & Express", "MySQL",
@@ -7,6 +8,7 @@ const skills = [
 ];
 
 export default function About() {
+  usePageMeta("About", "About Wiqar Ahmed — Computer Science student at the University of London, graphic designer and web developer.");
   const photo = useProfilePhoto();
   return (
     <section className="section page-top about">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { usePageMeta } from "../hooks.js";
 
 function CredCard({ c }) {
   return (
@@ -22,6 +23,7 @@ function CredCard({ c }) {
 }
 
 export default function Credentials() {
+  usePageMeta("Certifications & Awards", "Certifications and awards earned by Wiqar Ahmed, including Coursera professional certificates from Google, Microsoft and IBM.");
   const [creds, setCreds] = useState(null);
   const [error, setError] = useState(false);
 

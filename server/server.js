@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import multer from "multer";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -12,8 +14,23 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
 
-app.use(cors());
+app.use(
+  helmet({
+    contentSecurityPolicy: false, // allows YouTube embeds + Google Fonts
+    crossOriginEmbedderPolicy: false,
+  })
+);
+app.use(cors(process.env.ALLOWED_ORIGIN ? { origin: process.env.ALLOWED_ORIGIN } : {}));
 app.use(express.json());
+
+// Rate limits: block brute-force and contact-form spam
+const strictLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many attempts — try again in 15 minutes." },
+});
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // ---------- uploads (images + videos) ----------
@@ -40,7 +57,7 @@ function requireAdmin(req, res, next) {
   res.status(401).json({ error: "Unauthorized" });
 }
 
-app.post("/api/login", (req, res) => {
+app.post("/api/login", strictLimiter, (req, res) => {
   if (req.body.password === ADMIN_PASSWORD) return res.json({ ok: true });
   res.status(401).json({ error: "Wrong password" });
 });
@@ -179,6 +196,44 @@ app.delete("/api/projects/:id/images/:imageId", requireAdmin, async (req, res) =
     await pool.query("DELETE FROM project_images WHERE id = ? AND project_id = ?", [
       req.params.imageId, req.params.id,
     ]);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ---------- contact messages ----------
+app.post("/api/messages", strictLimiter, async (req, res) => {
+  try {
+    const { name, email, message } = req.body;
+    if (!name?.trim() || !email?.trim() || !message?.trim())
+      return res.status(400).json({ error: "All fields are required." });
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
+      return res.status(400).json({ error: "Please enter a valid email." });
+    if (message.length > 5000)
+      return res.status(400).json({ error: "Message is too long." });
+    await pool.query(
+      "INSERT INTO messages (name, email, message) VALUES (?, ?, ?)",
+      [name.trim().slice(0, 120), email.trim().slice(0, 255), message.trim()]
+    );
+    res.status(201).json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get("/api/messages", requireAdmin, async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM messages ORDER BY created_at DESC");
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete("/api/messages/:id", requireAdmin, async (req, res) => {
+  try {
+    await pool.query("DELETE FROM messages WHERE id = ?", [req.params.id]);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });

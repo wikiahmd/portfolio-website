@@ -28,6 +28,7 @@ export default function Admin() {
   const [status, setStatus] = useState("");
   const [photoStatus, setPhotoStatus] = useState("");
   const [creds, setCreds] = useState([]);
+  const [messages, setMessages] = useState([]);
   const [credForm, setCredForm] = useState(emptyCred);
   const [credEditId, setCredEditId] = useState(null);
   const [badgeFile, setBadgeFile] = useState(null);
@@ -36,7 +37,20 @@ export default function Admin() {
   const load = () => {
     fetch("/api/projects").then((r) => r.json()).then(setProjects).catch(() => {});
     fetch("/api/credentials").then((r) => r.json()).then(setCreds).catch(() => {});
+    fetch("/api/messages", { headers: { "x-admin-password": sessionStorage.getItem("adminpw") || "" } })
+      .then((r) => (r.ok ? r.json() : []))
+      .then(setMessages)
+      .catch(() => {});
   };
+
+  async function removeMessage(id) {
+    if (!confirm("Delete this message?")) return;
+    await fetch(`/api/messages/${id}`, {
+      method: "DELETE",
+      headers: { "x-admin-password": password },
+    });
+    setMessages((m) => m.filter((x) => x.id !== id));
+  }
 
   useEffect(() => {
     if (password && !authed) tryLogin(password, true);
@@ -298,6 +312,33 @@ export default function Admin() {
             <span className="muted">{status}</span>
           </div>
         </form>
+      </div>
+
+      {/* ---- inbox ---- */}
+      <div className="admin-card">
+        <h3>Inbox ({messages.length})</h3>
+        <p className="muted">Messages sent through the contact form.</p>
+        {messages.length === 0 ? (
+          <p className="muted">No messages yet.</p>
+        ) : (
+          <div className="inbox">
+            {messages.map((m) => (
+              <div className="inbox-item" key={m.id}>
+                <div className="inbox-head">
+                  <strong>{m.name}</strong>
+                  <a href={`mailto:${m.email}`}>{m.email}</a>
+                  <span className="muted mono inbox-date">
+                    {new Date(m.created_at).toLocaleString()}
+                  </span>
+                  <button className="btn small danger" onClick={() => removeMessage(m.id)}>
+                    Delete
+                  </button>
+                </div>
+                <p className="inbox-body">{m.message}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* ---- credentials ---- */}

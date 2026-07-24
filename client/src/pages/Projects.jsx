@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import ProjectCard from "../components/ProjectCard.jsx";
+import GitHubRepos from "../components/GitHubRepos.jsx";
+import { usePageMeta } from "../hooks.js";
 
 export default function Projects() {
+  usePageMeta("Projects", "Coding and design projects by Wiqar Ahmed — web apps, creative programming and 3D work.");
   const [projects, setProjects] = useState(null);
   const [error, setError] = useState(false);
   const [filter, setFilter] = useState("All");
@@ -53,9 +56,17 @@ export default function Projects() {
       {projects && visible.length === 0 && (
         <p className="muted">No projects match this filter.</p>
       )}
-      <div className="grid">
-        {visible.map((p) => <ProjectCard key={p.id} project={p} />)}
-      </div>
+      {!projects && !error ? (
+        <div className="grid" aria-hidden="true">
+          {[1, 2, 3].map((i) => <div className="card skeleton" key={i} />)}
+        </div>
+      ) : (
+        <div className="grid">
+          {visible.map((p) => <ProjectCard key={p.id} project={p} />)}
+        </div>
+      )}
+
+      <GitHubRepos />
     </section>
   );
 }
