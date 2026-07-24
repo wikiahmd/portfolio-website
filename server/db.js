@@ -4,10 +4,15 @@ dotenv.config();
 
 const {
   DB_HOST = "localhost",
+  DB_PORT = "3306",
   DB_USER = "root",
   DB_PASSWORD = "",
   DB_NAME = "portfolio",
+  DB_SSL = "",
 } = process.env;
+
+// Hosted MySQL (Aiven, PlanetScale, etc.) requires TLS — set DB_SSL=true
+const ssl = DB_SSL === "true" ? { rejectUnauthorized: false } : undefined;
 
 async function ensureColumn(pool, table, column, ddl) {
   const [rows] = await pool.query(
@@ -24,17 +29,21 @@ async function ensureColumn(pool, table, column, ddl) {
 async function init() {
   const conn = await mysql.createConnection({
     host: DB_HOST,
+    port: Number(DB_PORT),
     user: DB_USER,
     password: DB_PASSWORD,
+    ssl,
   });
   await conn.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\``);
   await conn.end();
 
   const pool = mysql.createPool({
     host: DB_HOST,
+    port: Number(DB_PORT),
     user: DB_USER,
     password: DB_PASSWORD,
     database: DB_NAME,
+    ssl,
     waitForConnections: true,
     connectionLimit: 10,
   });
