@@ -9,10 +9,10 @@ export default function Home() {
   const [featured, setFeatured] = useState(null);
   const photo = useProfilePhoto();
   const typed = useTyping([
-    "things for the web.",
-    "creative experiences.",
-    "interactive visuals.",
-    "3D worlds in Blender.",
+    "just for myself 😈.",
+    "creative experiences.✨",
+    "interactive visuals. 🤩",
+    "fun projects to watch 😉",
   ]);
   const revealRef = useReveal();
 
