@@ -23,14 +23,8 @@ export default function About() {
             front-end web development.
           </p>
           <p>
-            I currently design for my college's media team — creating digital and
-            print assets for campus events and leading designer recruitment — while
-            working towards professional certifications from Google, Microsoft and
-            IBM in cybersecurity, cloud computing and IT support.
-          </p>
-          <p>
-            I love blending design sense with technical skill, whether that's an
-            audio visualizer in p5.js or a fully rendered 3D scene in Blender.
+            I built this portfolio website cause I had nothing else to do and because
+            I wanted to host all my projects on my own platform lol
           </p>
 
           <h3>Skills</h3>
@@ -52,10 +46,17 @@ export default function About() {
             </div>
           </div>
 
+          <div className="timeline-item">
+              <span className="mono accent">2012 – 2021</span>
+              <strong>O Levels</strong>
+              <span className="muted">The City School, Swat Campus</span>
+            </div>
+          </div>
+
           <h3>Experience</h3>
           <div className="timeline">
             <div className="timeline-item">
-              <span className="mono accent">2023 – Present</span>
+              <span className="mono accent">2023</span>
               <strong>Graphic Designer — Media Team</strong>
               <span className="muted">The Cafeteria Club, Beaconhouse International College</span>
             </div>
